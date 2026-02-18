@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b0f14" />
+  <title>Kali Command Buddy</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">K</div>
+      <div>
+        <div class="title">Kali Command Buddy</div>
+        <div class="subtitle">Offline command reference (defensive/admin)</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="installBtn" class="btn ghost hidden" title="Install to home screen">Install</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="row">
+        <input id="search" class="input" placeholder="Search commands (e.g., permissions, grep, ssh, logs)..." autocomplete="off" />
+        <select id="category" class="select" aria-label="Category filter"></select>
+        <button id="showFavs" class="btn ghost" title="Show favorites">⭐</button>
+      </div>
+
+      <div class="hint">
+        Tip: Tap a command card to expand. Use ⭐ to favorite, 📋 to copy.
+      </div>
+    </section>
+
+    <section class="grid" id="list"></section>
+
+    <section class="panel">
+      <h2 class="h2">Add your own command</h2>
+      <p class="muted">
+        This is for your personal learning. Only use commands on systems you own or have permission to test.
+      </p>
+
+      <div class="form">
+        <input id="newName" class="input" placeholder="Command name (e.g., journalctl)" />
+        <input id="newCmd" class="input" placeholder="Command example (e.g., journalctl -u ssh --since today)" />
+        <input id="newDesc" class="input" placeholder="What it does (short description)" />
+        <select id="newCat" class="select" aria-label="New command category"></select>
+        <button id="addBtn" class="btn">Add</button>
+        <button id="resetBtn" class="btn danger" title="Clears your custom commands + favorites">Reset my data</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span id="status" class="muted">Offline ready</span>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
